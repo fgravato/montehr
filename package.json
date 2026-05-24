@@ -1,0 +1,14 @@
+{
+  "name": "only-runs",
+  "version": "1.0.0",
+  "description": "MLB Home Run Tracker - last 30 days with EV/LA/pitcher stats",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

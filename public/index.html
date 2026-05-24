@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HR TRACKER — Slugger Central</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Libre+Franklin:wght@400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "primary":                  "var(--c-primary)",
+        "on-primary":               "var(--c-on-primary)",
+        "primary-container":        "var(--c-primary-container)",
+        "on-primary-container":     "var(--c-on-primary-container)",
+        "secondary":                "var(--c-secondary)",
+        "on-secondary":             "var(--c-on-secondary)",
+        "surface":                  "var(--c-surface)",
+        "on-surface":               "var(--c-on-surface)",
+        "surface-variant":          "var(--c-surface-variant)",
+        "on-surface-variant":       "var(--c-on-surface-variant)",
+        "surface-container-lowest": "var(--c-surface-container-lowest)",
+        "surface-container-low":    "var(--c-surface-container-low)",
+        "surface-container":        "var(--c-surface-container)",
+        "surface-container-high":   "var(--c-surface-container-high)",
+        "outline":                  "var(--c-outline)",
+        "outline-variant":          "var(--c-outline-variant)",
+        "error-container":          "var(--c-error-container)",
+        "on-error-container":       "var(--c-on-error-container)",
+        "mlb-blue":                 "var(--c-mlb-blue)",
+        "dodger-blue":              "var(--c-dodger-blue)",
+        "live-red":                 "var(--c-live-red)",
+        "alert-crimson":            "var(--c-alert-crimson)",
+        "stadium-gray":             "var(--c-stadium-gray)",
+      },
+      borderRadius: {
+        DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem",
+      },
+      spacing: {
+        xs: "4px", sm: "8px", md: "16px", lg: "24px", xl: "32px", base: "4px",
+      },
+      fontFamily: {
+        headline: ["Barlow Condensed", "sans-serif"],
+        stat:     ["Barlow Condensed", "sans-serif"],
+        body:     ["Libre Franklin", "sans-serif"],
+        label:    ["Barlow Condensed", "sans-serif"],
+      },
+      fontSize: {
+        "headline-lg": ["32px", {lineHeight:"36px", letterSpacing:"0.01em", fontWeight:"700"}],
+        "headline-md": ["24px", {lineHeight:"28px", fontWeight:"600"}],
+        "headline-sm": ["20px", {lineHeight:"24px", fontWeight:"600"}],
+        "stat-lg":     ["36px", {lineHeight:"40px", fontWeight:"700"}],
+        "body-md":     ["16px", {lineHeight:"24px", fontWeight:"400"}],
+        "body-sm":     ["14px", {lineHeight:"20px", fontWeight:"400"}],
+        "label-md":    ["12px", {lineHeight:"14px", letterSpacing:"0.05em", fontWeight:"700"}],
+      },
+    },
+  },
+};
+</script>
+<style>
+/* ── Color tokens ── */
+:root, html.light {
+  --c-primary:                #000616;
+  --c-on-primary:             #ffffff;
+  --c-primary-container:      #041e42;
+  --c-on-primary-container:   #7287b0;
+  --c-secondary:              #1261a3;
+  --c-on-secondary:           #ffffff;
+  --c-surface:                #f9f9f9;
+  --c-on-surface:             #1a1c1c;
+  --c-surface-variant:        #e2e2e2;
+  --c-on-surface-variant:     #44474e;
+  --c-surface-container-lowest: #ffffff;
+  --c-surface-container-low:  #f3f3f3;
+  --c-surface-container:      #eeeeee;
+  --c-surface-container-high: #e8e8e8;
+  --c-outline:                #74777f;
+  --c-outline-variant:        #c4c6cf;
+  --c-error-container:        #ffdad6;
+  --c-on-error-container:     #93000a;
+  --c-mlb-blue:               #041E42;
+  --c-dodger-blue:            #005A9C;
+  --c-live-red:               #E81010;
+  --c-alert-crimson:          #BF0D3E;
+  --c-stadium-gray:           #F5F5F5;
+}
+html.dark {
+  --c-primary:                #b2c7f4;
+  --c-on-primary:             #1a3055;
+  --c-primary-container:      #041e42;
+  --c-on-primary-container:   #7287b0;
+  --c-secondary:              #a3c9ff;
+  --c-on-secondary:           #ffffff;
+  --c-surface:                #10141a;
+  --c-on-surface:             #dfe2eb;
+  --c-surface-variant:        #31353c;
+  --c-on-surface-variant:     #c4c6cf;
+  --c-surface-container-lowest: #0a0e14;
+  --c-surface-container-low:  #181c22;
+  --c-surface-container:      #1c2026;
+  --c-surface-container-high: #262a31;
+  --c-outline:                #8e9099;
+  --c-outline-variant:        #44474e;
+  --c-error-container:        #93000a;
+  --c-on-error-container:     #ffdad6;
+  --c-mlb-blue:               #041E42;
+  --c-dodger-blue:            #a3c9ff;
+  --c-live-red:               #ff6b6b;
+  --c-alert-crimson:          #ffb4aa;
+  --c-stadium-gray:           #1c2026;
+}
+
+/* ── Fonts & icons ── */
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+.icon-fill { font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+
+/* ── Animations ── */
+.live-pulse { animation: livePulse 1.5s infinite; }
+@keyframes livePulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+.loading-bounce { animation: bounceBall .9s ease-in-out infinite alternate; }
+@keyframes bounceBall { to { transform: translateY(-18px); } }
+
+@keyframes toastIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+.toast-animate { animation: toastIn .25s ease; }
+
+@keyframes chipFlash { 0%{opacity:.6} 100%{opacity:1} }
+.new-chip { animation: chipFlash 2s ease forwards; }
+
+@keyframes spin { to{transform:rotate(360deg)} }
+.spin { animation: spin .8s linear infinite; }
+
+/* ── Scrollbars ── */
+::-webkit-scrollbar { width:6px; height:6px; }
+::-webkit-scrollbar-track { background:var(--c-surface-container-low); }
+::-webkit-scrollbar-thumb { background:var(--c-outline-variant); border-radius:10px; }
+.no-scrollbar::-webkit-scrollbar { display:none; }
+.no-scrollbar { -ms-overflow-style:none; scrollbar-width:none; }
+
+/* ── Sticky thead ── */
+thead th { position:sticky; top:0; z-index:10; }
+
+/* ── Sort indicators ── */
+th.sort-asc::after  { content:' ↑'; color:var(--c-secondary); }
+th.sort-desc::after { content:' ↓'; color:var(--c-secondary); }
+
+/* ── Range btn active ── */
+.range-btn.active { background:var(--c-mlb-blue); color:#fff; }
+
+/* ── Row hover ── */
+tr.data-row:hover td { background:var(--c-surface-container); }
+</style>
+</head>
+
+<body class="bg-surface font-body text-on-surface min-h-screen pb-16 lg:pb-0">
+
+<!-- ── Loading overlay ────────────────────────────────────────── -->
+<div id="loading-screen" class="fixed inset-0 bg-surface z-50 flex flex-col items-center justify-center gap-5">
+  <div class="text-6xl loading-bounce select-none">⚾</div>
+  <div class="font-headline text-headline-lg text-primary tracking-widest uppercase">HR TRACKER</div>
+  <div class="w-72 h-1 bg-surface-container-high rounded-full overflow-hidden">
+    <div id="progress-fill" class="h-full bg-mlb-blue rounded-full transition-all duration-500" style="width:0%"></div>
+  </div>
+  <div id="loading-msg" class="font-body text-body-sm text-outline text-center max-w-xs">Connecting to MLB data…</div>
+  <div id="loading-detail" class="font-label text-label-md text-outline-variant"></div>
+</div>
+
+<!-- ── Header ─────────────────────────────────────────────────── -->
+<header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-40">
+  <div class="flex justify-between items-center w-full px-lg max-w-7xl mx-auto h-16 gap-md">
+    <!-- Logo + nav -->
+    <div class="flex items-center gap-lg flex-shrink-0">
+      <span class="font-headline text-headline-md font-bold text-mlb-blue uppercase tracking-tight whitespace-nowrap">HR TRACKER</span>
+      <nav class="hidden md:flex items-center gap-lg">
+        <a href="#" class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label text-label-md">Live</a>
+        <a href="#" class="text-outline hover:text-on-surface font-label text-label-md transition-colors">Leaderboard</a>
+        <a href="#" class="text-outline hover:text-on-surface font-label text-label-md transition-colors">Teams</a>
+        <a href="#" class="text-outline hover:text-on-surface font-label text-label-md transition-colors">Stadiums</a>
+        <a href="#" class="text-outline hover:text-on-surface font-label text-label-md transition-colors">Analysis</a>
+      </nav>
+    </div>
+
+    <!-- Right controls -->
+    <div class="flex items-center gap-sm flex-shrink-0">
+      <!-- Date nav -->
+      <div class="hidden lg:flex items-center bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <button id="btn-prev" class="px-2 h-9 text-outline hover:text-on-surface hover:bg-surface-container-high border-r border-outline-variant font-label text-label-md transition-colors">‹</button>
+        <button id="date-display" class="px-3 h-9 font-label text-label-md text-secondary whitespace-nowrap min-w-[120px] text-center hover:bg-surface-container-high transition-colors">TODAY</button>
+        <button id="btn-next" class="px-2 h-9 text-outline hover:text-on-surface hover:bg-surface-container-high border-l border-outline-variant font-label text-label-md transition-colors disabled:opacity-30 disabled:cursor-not-allowed" disabled>›</button>
+      </div>
+      <input type="date" id="date-picker" class="sr-only"/>
+
+      <!-- Range buttons -->
+      <div class="hidden md:flex bg-surface-container border border-outline-variant rounded-lg overflow-hidden">
+        <button class="range-btn px-3 h-9 font-label text-label-md text-outline hover:text-on-surface hover:bg-surface-container-high border-r border-outline-variant transition-colors" data-days="3">3D</button>
+        <button class="range-btn px-3 h-9 font-label text-label-md text-outline hover:text-on-surface hover:bg-surface-container-high border-r border-outline-variant transition-colors" data-days="7">7D</button>
+        <button class="range-btn px-3 h-9 font-label text-label-md text-outline hover:text-on-surface hover:bg-surface-container-high transition-colors" data-days="30">30D</button>
+      </div>
+
+      <!-- Live pill -->
+      <span id="live-pill" class="hidden md:flex items-center gap-xs px-sm py-1 rounded-full font-label text-label-md border border-outline-variant text-outline bg-surface-container">
+        <span id="live-dot" class="w-2 h-2 rounded-full bg-live-red live-pulse hidden flex-shrink-0"></span>
+        <span id="live-label">—</span>
+      </span>
+
+      <!-- Dark mode toggle -->
+      <button id="btn-dark-mode" class="material-symbols-outlined p-2 text-outline hover:text-on-surface transition-colors" title="Toggle dark mode">dark_mode</button>
+
+      <!-- Refresh -->
+      <button id="btn-refresh" onclick="loadData(true)" class="flex items-center gap-xs px-md h-9 bg-mlb-blue text-white rounded-lg font-label text-label-md uppercase hover:opacity-90 active:scale-95 transition-all">
+        <span id="refresh-icon" class="material-symbols-outlined text-[18px]">refresh</span>
+        <span class="hidden sm:inline">Refresh</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ── Main (hidden until loaded) ─────────────────────────────── -->
+<main id="main" class="max-w-7xl mx-auto px-lg py-md space-y-md" style="display:none">
+
+  <!-- Error area -->
+  <div id="error-area"></div>
+
+  <!-- Stats Hero Cluster -->
+  <section class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-md">
+
+    <!-- Card 1: Total -->
+    <div class="bg-mlb-blue p-md rounded-xl border border-white/10 shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+      <div class="text-on-primary-container font-label text-label-md uppercase tracking-widest opacity-80">Home Runs</div>
+      <div id="stat-total" class="text-white font-stat text-stat-lg leading-none">—</div>
+      <div id="stat-total-sub" class="text-on-primary-container font-body text-body-sm">Loading…</div>
+      <div class="absolute -right-4 -bottom-4 opacity-10 group-hover:scale-110 transition-transform duration-700 pointer-events-none">
+        <span class="material-symbols-outlined text-white" style="font-size:100px">sports_baseball</span>
+      </div>
+    </div>
+
+    <!-- Card 2: Avg EV -->
+    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between h-32">
+      <div class="text-outline font-label text-label-md uppercase tracking-widest">Avg EV</div>
+      <div class="flex items-baseline gap-1">
+        <span id="stat-avg-ev" class="text-primary font-stat text-stat-lg leading-none">—</span>
+        <span class="text-outline font-label text-label-md uppercase">mph</span>
+      </div>
+      <div id="stat-avg-ev-sub" class="text-outline font-body text-body-sm">—</div>
+    </div>
+
+    <!-- Card 3: Max EV -->
+    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between h-32">
+      <div class="text-outline font-label text-label-md uppercase tracking-widest">Max EV</div>
+      <div class="flex items-baseline gap-1">
+        <span id="stat-max-ev" class="text-live-red font-stat text-stat-lg leading-none">—</span>
+        <span class="text-outline font-label text-label-md uppercase">mph</span>
+      </div>
+      <div id="stat-max-ev-sub" class="text-secondary font-body text-body-sm font-semibold italic truncate">—</div>
+    </div>
+
+    <!-- Card 4: Avg Dist -->
+    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between h-32">
+      <div class="text-outline font-label text-label-md uppercase tracking-widest">Avg Dist</div>
+      <div class="flex items-baseline gap-1">
+        <span id="stat-avg-dist" class="text-primary font-stat text-stat-lg leading-none">—</span>
+        <span class="text-outline font-label text-label-md uppercase">ft</span>
+      </div>
+      <div id="stat-avg-dist-sub" class="text-outline font-body text-body-sm">—</div>
+    </div>
+
+    <!-- Card 5: Longest -->
+    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between h-32">
+      <div class="text-outline font-label text-label-md uppercase tracking-widest">Longest</div>
+      <div class="flex items-baseline gap-1">
+        <span id="stat-longest" class="text-live-red font-stat text-stat-lg leading-none">—</span>
+        <span class="text-outline font-label text-label-md uppercase">ft</span>
+      </div>
+      <div id="stat-longest-sub" class="text-secondary font-body text-body-sm font-semibold italic truncate">—</div>
+    </div>
+
+    <!-- Card 6: Leader -->
+    <div class="bg-surface-container-lowest p-md rounded-xl border border-outline-variant shadow-sm flex flex-col justify-between h-32">
+      <div class="text-outline font-label text-label-md uppercase tracking-widest">Most HRs</div>
+      <div id="stat-leader-count" class="text-primary font-stat text-stat-lg leading-none">—</div>
+      <div id="stat-leader-sub" class="text-secondary font-body text-body-sm font-semibold italic truncate">—</div>
+    </div>
+  </section>
+
+  <!-- Live Marquee Ticker -->
+  <section id="live-ticker" class="flex items-center gap-md bg-surface-container-lowest border border-outline-variant rounded-lg p-2 overflow-hidden" style="display:none">
+    <div class="bg-live-red text-white flex items-center gap-xs px-md py-1 rounded-sm font-label text-label-md uppercase live-pulse flex-shrink-0">
+      <span class="material-symbols-outlined icon-fill text-[14px]">circle</span>
+      Live
+    </div>
+    <div id="live-ticker-scroll" class="flex items-center gap-lg overflow-x-auto no-scrollbar whitespace-nowrap pr-md">
+      <span class="text-outline font-body text-body-sm">No HRs yet today</span>
+    </div>
+  </section>
+
+  <!-- Filter Bar -->
+  <section class="flex flex-col lg:flex-row gap-md items-start lg:items-center justify-between">
+    <div class="flex flex-wrap items-center gap-sm w-full lg:w-auto">
+      <!-- Search -->
+      <div class="flex items-center bg-surface-container-lowest border border-outline-variant rounded px-sm h-10 w-full lg:w-64">
+        <span class="material-symbols-outlined text-outline text-[20px]">search</span>
+        <input type="text" id="search" class="bg-transparent border-none focus:ring-0 text-body-sm text-on-surface placeholder-outline w-full outline-none ml-1" placeholder="Search batter, pitcher, venue…" oninput="applyFilters()"/>
+      </div>
+      <!-- Team -->
+      <select id="team-filter" class="bg-surface-container-lowest border border-outline-variant rounded h-10 text-body-sm px-sm text-on-surface outline-none cursor-pointer" onchange="applyFilters()">
+        <option value="">All Teams</option>
+      </select>
+      <!-- Sort field -->
+      <select id="sort-field" class="bg-surface-container-lowest border border-outline-variant rounded h-10 text-body-sm px-sm text-on-surface outline-none cursor-pointer" onchange="applyFilters()">
+        <option value="game_date">Sort: Date</option>
+        <option value="exit_velocity">Sort: EV</option>
+        <option value="hit_distance">Sort: Distance</option>
+        <option value="launch_angle">Sort: Launch Angle</option>
+        <option value="bat_speed">Sort: Bat Speed</option>
+      </select>
+      <!-- Sort dir -->
+      <select id="sort-dir" class="bg-surface-container-lowest border border-outline-variant rounded h-10 text-body-sm px-sm text-on-surface outline-none cursor-pointer" onchange="applyFilters()">
+        <option value="desc">↓ Desc</option>
+        <option value="asc">↑ Asc</option>
+      </select>
+    </div>
+    <div id="results-count" class="text-outline font-label text-label-md uppercase tracking-tight whitespace-nowrap">—</div>
+  </section>
+
+  <!-- Data Table -->
+  <section class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm">
+    <!-- Table header bar -->
+    <div class="bg-surface-container px-lg py-sm border-b border-outline-variant flex items-center justify-between">
+      <span id="table-date-label" class="text-primary font-bold font-headline text-headline-sm uppercase tracking-tighter">TODAY</span>
+      <span id="table-total-badge" class="bg-surface-container-high text-outline px-sm py-xs rounded font-bold text-label-md"></span>
+    </div>
+    <!-- Table -->
+    <div class="overflow-x-auto">
+      <table class="w-full text-left border-collapse min-w-[900px]">
+        <thead class="bg-surface border-b border-outline-variant">
+          <tr>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase whitespace-nowrap">Matchup</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase whitespace-nowrap">Venue</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase whitespace-nowrap">Batter</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase whitespace-nowrap">Pitcher</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-right sortable cursor-pointer whitespace-nowrap select-none" data-col="exit_velocity">EV MPH</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-center sortable cursor-pointer whitespace-nowrap select-none" data-col="launch_angle">LA°</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-center sortable cursor-pointer whitespace-nowrap select-none" data-col="hit_distance">DIST FT</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-center sortable cursor-pointer whitespace-nowrap select-none" data-col="bat_speed">BAT SPD</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-center whitespace-nowrap">BRL</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase whitespace-nowrap">Pitch</th>
+            <th class="px-md py-sm font-label text-label-md text-outline uppercase text-center whitespace-nowrap">INN</th>
+            <th class="px-md py-sm w-8"></th>
+          </tr>
+        </thead>
+        <tbody id="hr-tbody" class="divide-y divide-outline-variant/30"></tbody>
+      </table>
+    </div>
+    <!-- Empty state -->
+    <div id="empty-state" class="py-16 text-center" style="display:none">
+      <span class="material-symbols-outlined text-outline-variant block mb-3" style="font-size:48px">sports_baseball</span>
+      <p class="text-outline font-body text-body-sm">No home runs match your filters.</p>
+    </div>
+    <!-- Footer -->
+    <div class="px-lg py-sm bg-surface flex justify-between items-center border-t border-outline-variant">
+      <div id="results-count-bottom" class="text-outline text-body-sm font-body">—</div>
+      <div class="flex items-center gap-xs text-outline text-label-md font-label">
+        <span class="material-symbols-outlined text-[14px]">info</span>
+        Statcast via Baseball Savant
+      </div>
+    </div>
+  </section>
+
+  <!-- Analytics Cards -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-md pb-xl">
+
+    <!-- Spray Chart Legend -->
+    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+      <div class="flex items-center justify-between mb-md">
+        <h3 class="font-headline text-headline-sm uppercase text-primary">Today's Metrics</h3>
+        <span class="material-symbols-outlined text-outline text-[20px]">info</span>
+      </div>
+      <div class="space-y-sm">
+        <div class="flex items-center justify-between p-sm bg-surface-container rounded">
+          <span class="text-body-sm text-on-surface font-body">Average Exit Velocity</span>
+          <span id="analytics-avg-ev" class="font-bold font-stat text-live-red">—</span>
+        </div>
+        <div class="flex items-center justify-between p-sm bg-surface-container rounded">
+          <span class="text-body-sm text-on-surface font-body">Avg Launch Angle</span>
+          <span id="analytics-avg-la" class="font-bold font-stat text-secondary">—</span>
+        </div>
+        <div class="flex items-center justify-between p-sm bg-surface-container rounded">
+          <span class="text-body-sm text-on-surface font-body">Barrel % (Today)</span>
+          <span id="analytics-barrel-pct" class="font-bold font-stat text-primary">—</span>
+        </div>
+      </div>
+      <div class="mt-md h-40 bg-surface-container rounded-lg border border-dashed border-outline-variant flex items-center justify-center">
+        <div class="text-center opacity-40">
+          <span class="material-symbols-outlined text-on-surface" style="font-size:48px">auto_graph</span>
+          <p class="text-label-md uppercase font-bold mt-2 font-label text-on-surface">Spray Chart Coming Soon</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- League Breakdown -->
+    <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
+      <div class="flex items-center justify-between mb-md">
+        <h3 class="font-headline text-headline-sm uppercase text-primary">League Breakdown</h3>
+        <div class="flex gap-sm">
+          <span id="analytics-nl-count" class="px-sm py-xs bg-surface-container text-outline text-label-md font-bold font-label rounded">NL: —</span>
+          <span id="analytics-al-count" class="px-sm py-xs bg-surface-container text-outline text-label-md font-bold font-label rounded">AL: —</span>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+        <!-- Top Performer -->
+        <div class="border border-outline-variant rounded-xl overflow-hidden flex flex-col bg-surface-container-low">
+          <div class="h-24 bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-outline-variant" style="font-size:64px">person</span>
+          </div>
+          <div class="p-sm bg-mlb-blue text-white">
+            <p class="text-label-md font-bold font-label uppercase opacity-70">Top Performer</p>
+            <p id="analytics-top-performer" class="font-headline text-[16px] truncate">—</p>
+          </div>
+        </div>
+        <!-- Longest Drive -->
+        <div class="border border-outline-variant rounded-xl overflow-hidden flex flex-col bg-surface-container-low">
+          <div class="h-24 bg-surface-container flex items-center justify-center">
+            <span class="material-symbols-outlined text-outline-variant" style="font-size:64px">sports_baseball</span>
+          </div>
+          <div class="p-sm bg-live-red text-white">
+            <p class="text-label-md font-bold font-label uppercase opacity-70">Longest Drive</p>
+            <p id="analytics-longest-drive" class="font-headline text-[16px] truncate">—</p>
+          </div>
+        </div>
+        <!-- Hard Hit % -->
+        <div class="bg-surface-container-low rounded-xl p-sm border border-outline-variant flex flex-col justify-center text-center">
+          <span class="text-on-surface-variant font-label text-label-md uppercase">Hard Hit %</span>
+          <span id="analytics-hard-hit" class="text-primary font-stat leading-tight" style="font-size:28px">—</span>
+          <div class="w-full bg-outline-variant h-1 rounded-full mt-xs overflow-hidden">
+            <div id="analytics-hard-hit-bar" class="bg-live-red h-full rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+        <!-- Peak Velocity -->
+        <div class="bg-surface-container-low rounded-xl p-sm border border-outline-variant flex flex-col justify-center text-center">
+          <span class="text-on-surface-variant font-label text-label-md uppercase">Peak EV</span>
+          <span id="analytics-peak-v" class="text-primary font-stat leading-tight" style="font-size:28px">—</span>
+          <div class="w-full bg-outline-variant h-1 rounded-full mt-xs overflow-hidden">
+            <div id="analytics-peak-v-bar" class="bg-secondary h-full rounded-full transition-all duration-700" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Toast container -->
+<div id="toast-container" class="fixed bottom-20 right-4 lg:bottom-4 z-50 flex flex-col-reverse gap-sm pointer-events-none"></div>
+
+<!-- Mobile footer -->
+<footer class="fixed bottom-0 left-0 w-full z-40 flex lg:hidden justify-around items-center px-4 pt-2 pb-4 bg-mlb-blue shadow-lg rounded-t-xl">
+  <button class="flex flex-col items-center justify-center bg-dodger-blue text-white rounded-full px-4 py-1 active:scale-90 transition-all">
+    <span class="material-symbols-outlined text-[22px]">live_tv</span>
+    <span class="font-label text-label-md">Live</span>
+  </button>
+  <button class="flex flex-col items-center justify-center text-on-primary-container/70 p-2" onclick="loadData(true)">
+    <span class="material-symbols-outlined text-[22px]">refresh</span>
+    <span class="font-label text-label-md">Refresh</span>
+  </button>
+  <button class="flex flex-col items-center justify-center text-on-primary-container/70 p-2" id="mobile-date-btn">
+    <span class="material-symbols-outlined text-[22px]">calendar_today</span>
+    <span class="font-label text-label-md">Date</span>
+  </button>
+  <button class="flex flex-col items-center justify-center text-on-primary-container/70 p-2" id="btn-dark-mode-mobile">
+    <span class="material-symbols-outlined text-[22px]">dark_mode</span>
+    <span class="font-label text-label-md">Theme</span>
+  </button>
+</footer>
+
+<script>
+// ── Constants & state ─────────────────────────────────────────────────────────
+const TODAY_STR = new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+let allData = [];
+let selectedDate = TODAY_STR;
+let activeDays = null;
+let liveHRs = [];
+
+const AL_TEAMS = new Set([
+  'New York Yankees','Tampa Bay Rays','Boston Red Sox','Baltimore Orioles',
+  'Toronto Blue Jays','Minnesota Twins','Chicago White Sox','Cleveland Guardians',
+  'Detroit Tigers','Kansas City Royals','Houston Astros','Texas Rangers',
+  'Los Angeles Angels','Seattle Mariners','Oakland Athletics','Athletics',
+]);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c =>
+  ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ── Load & fetch ──────────────────────────────────────────────────────────────
+async function loadData(refresh = false) {
+  showLoading(true);
+  setRefreshSpin(true);
+  let pollInterval = null;
+  try {
+    const url = selectedDate
+      ? `/api/home-runs?date=${selectedDate}${refresh ? '&refresh=true' : ''}`
+      : `/api/home-runs?days=${activeDays}${refresh ? '&refresh=true' : ''}`;
+    const fetchPromise = fetch(url).then(r => r.json());
+    pollInterval = setInterval(async () => {
+      try {
+        const s = await fetch('/api/status').then(r => r.json());
+        updateLoadingUI(s);
+      } catch {}
+    }, 800);
+    const result = await fetchPromise;
+    allData = result.error ? [] : (result.data || []);
+    if (result.error) showError(result.error);
+    populateTeamFilter();
+    if (selectedDate === TODAY_STR) injectLiveHRs();
+    renderStatStrip();
+    applyFilters();
+    showLoading(false);
+    document.getElementById('main').style.display = 'block';
+  } catch (e) {
+    showError('Failed to load: ' + e.message);
+    allData = [];
+    renderStatStrip();
+    applyFilters();
+    showLoading(false);
+    document.getElementById('main').style.display = 'block';
+  } finally {
+    clearInterval(pollInterval);
+    setRefreshSpin(false);
+  }
+}
+
+function updateLoadingUI(s) {
+  document.getElementById('progress-fill').style.width = (s.progress || 0) + '%';
+  if (s.message) document.getElementById('loading-msg').textContent = s.message;
+  if (s.total > 0) document.getElementById('loading-detail').textContent = `${s.loaded} / ${s.total} games`;
+}
+
+function showLoading(on) {
+  document.getElementById('loading-screen').style.display = on ? 'flex' : 'none';
+}
+
+function setRefreshSpin(on) {
+  document.getElementById('refresh-icon').classList.toggle('spin', on);
+}
+
+function showError(msg) {
+  document.getElementById('error-area').innerHTML = `
+    <div class="flex items-center gap-sm px-lg py-sm bg-error-container text-on-error-container rounded-xl font-body text-body-sm mb-md">
+      <span class="material-symbols-outlined text-[18px] flex-shrink-0">warning</span>
+      ${esc(msg)}
+    </div>`;
+}
+
+// ── Stat cards ────────────────────────────────────────────────────────────────
+function renderStatStrip() {
+  const evs  = allData.filter(h => h.exit_velocity != null).map(h => Number(h.exit_velocity));
+  const dist = allData.filter(h => h.hit_distance  != null).map(h => Number(h.hit_distance));
+  const avg  = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+  const maxEV   = evs.length  ? evs.reduce((a,b)=>a>b?a:b)  : null;
+  const maxDist = dist.length ? dist.reduce((a,b)=>a>b?a:b) : null;
+  const avgEV   = avg(evs);
+  const avgDist = avg(dist);
+  const maxEVHitter   = maxEV   != null ? (allData.find(h=>Number(h.exit_velocity)===maxEV)?.batter_name ?? '') : '';
+  const maxDistHitter = maxDist != null ? (allData.find(h=>Number(h.hit_distance)===maxDist)?.batter_name ?? '') : '';
+  const batterCounts = {};
+  for (const h of allData) batterCounts[h.batter_name] = (batterCounts[h.batter_name]||0)+1;
+  const topEntry = Object.entries(batterCounts).sort((a,b)=>b[1]-a[1])[0];
+
+  const sub = selectedDate
+    ? (selectedDate === TODAY_STR ? 'Today' : new Date(selectedDate+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))
+    : `Last ${activeDays} days`;
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+
+  set('stat-total',        allData.length);
+  set('stat-total-sub',    sub);
+  set('stat-avg-ev',       avgEV   != null ? avgEV.toFixed(1)    : '—');
+  set('stat-avg-ev-sub',   `${evs.length} with data`);
+  set('stat-max-ev',       maxEV   != null ? maxEV.toFixed(1)    : '—');
+  set('stat-max-ev-sub',   maxEVHitter || '—');
+  set('stat-avg-dist',     avgDist != null ? Math.round(avgDist) : '—');
+  set('stat-avg-dist-sub', `${dist.length} with data`);
+  set('stat-longest',      maxDist != null ? Math.round(maxDist) : '—');
+  set('stat-longest-sub',  maxDistHitter || '—');
+  set('stat-leader-count', topEntry ? topEntry[1] : '—');
+  set('stat-leader-sub',   topEntry ? topEntry[0] : '—');
+
+  // Table section header
+  const tableLabel = selectedDate
+    ? (selectedDate === TODAY_STR
+        ? 'TODAY · ' + new Date(TODAY_STR+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})
+        : new Date(selectedDate+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}))
+    : `LAST ${activeDays} DAYS`;
+  set('table-date-label',  tableLabel);
+  set('table-total-badge', `${allData.length} TOTAL`);
+
+  renderAnalytics();
+}
+
+// ── Analytics section ─────────────────────────────────────────────────────────
+function renderAnalytics() {
+  const evs  = allData.filter(h => h.exit_velocity != null).map(h => Number(h.exit_velocity));
+  const las  = allData.filter(h => h.launch_angle  != null).map(h => Number(h.launch_angle));
+  const avg  = arr => arr.length ? arr.reduce((a,b)=>a+b,0)/arr.length : null;
+  const maxEV = evs.length ? evs.reduce((a,b)=>a>b?a:b) : null;
+  const barrelPct  = allData.length  ? (allData.filter(h=>h.is_barrel).length / allData.length * 100) : 0;
+  const hardHitPct = evs.length      ? (evs.filter(ev=>ev>=95).length / evs.length * 100) : 0;
+
+  let alCount = 0, nlCount = 0;
+  for (const h of allData) { AL_TEAMS.has(h.batter_team) ? alCount++ : nlCount++; }
+
+  const batterCounts = {};
+  for (const h of allData) batterCounts[h.batter_name] = (batterCounts[h.batter_name]||0)+1;
+  const topEntry = Object.entries(batterCounts).sort((a,b)=>b[1]-a[1])[0];
+  const longestHR = allData.filter(h=>h.hit_distance!=null).reduce((best,h)=>
+    (!best||Number(h.hit_distance)>Number(best.hit_distance))?h:best, null);
+
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  const setW = (id, pct) => { const el = document.getElementById(id); if (el) el.style.width = pct+'%'; };
+
+  set('analytics-avg-ev',        evs.length  ? avg(evs).toFixed(1) : '—');
+  set('analytics-avg-la',        las.length  ? avg(las).toFixed(1)+'°' : '—');
+  set('analytics-barrel-pct',    allData.length ? barrelPct.toFixed(1)+'%' : '—');
+  set('analytics-hard-hit',      evs.length  ? hardHitPct.toFixed(1) : '—');
+  setW('analytics-hard-hit-bar', hardHitPct);
+  set('analytics-peak-v',        maxEV != null ? maxEV.toFixed(1) : '—');
+  setW('analytics-peak-v-bar',   maxEV != null ? Math.min(100, maxEV/130*100) : 0);
+  set('analytics-top-performer', topEntry    ? topEntry[0] : '—');
+  set('analytics-longest-drive', longestHR   ? longestHR.batter_name : '—');
+  set('analytics-nl-count',      `NL: ${nlCount}`);
+  set('analytics-al-count',      `AL: ${alCount}`);
+}
+
+// ── Filters & sort ────────────────────────────────────────────────────────────
+function populateTeamFilter() {
+  const teams = [...new Set([
+    ...allData.map(h=>h.batter_team),
+    ...allData.map(h=>h.pitcher_team)
+  ].filter(Boolean))].sort();
+  const sel = document.getElementById('team-filter');
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All Teams</option>' +
+    teams.map(t=>`<option value="${esc(t)}">${esc(t)}</option>`).join('');
+  if (teams.includes(cur)) sel.value = cur;
+}
+
+function applyFilters() {
+  const q     = document.getElementById('search').value.toLowerCase();
+  const team  = document.getElementById('team-filter').value;
+  const field = document.getElementById('sort-field').value;
+  const dir   = document.getElementById('sort-dir').value;
+
+  let rows = allData.filter(h => {
+    if (team && h.batter_team !== team && h.pitcher_team !== team) return false;
+    if (q) {
+      const hay = [h.batter_name,h.pitcher_name,h.batter_team,h.pitcher_team,h.venue,h.home_team,h.away_team].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  rows.sort((a,b) => {
+    const av = a[field] ?? (dir==='desc' ? -Infinity : Infinity);
+    const bv = b[field] ?? (dir==='desc' ? -Infinity : Infinity);
+    if (typeof av === 'string') return dir==='desc' ? bv.localeCompare(av) : av.localeCompare(bv);
+    return dir==='desc' ? bv-av : av-bv;
+  });
+
+  renderTable(rows);
+  const countStr = `${rows.length} HR${rows.length!==1?'s':''}`;
+  document.getElementById('results-count').textContent = countStr;
+  document.getElementById('results-count-bottom').textContent = `Showing ${rows.length} of ${allData.length} home runs`;
+
+  // Sync sort header indicators
+  document.querySelectorAll('th.sortable').forEach(th => {
+    th.classList.remove('sort-asc','sort-desc');
+    if (th.dataset.col === field) th.classList.add(dir==='desc'?'sort-desc':'sort-asc');
+  });
+}
+
+// ── Table rendering ───────────────────────────────────────────────────────────
+function evClass(ev) {
+  if (ev == null) return 'text-outline';
+  if (ev >= 105)  return 'text-live-red font-bold';
+  if (ev >= 95)   return 'text-on-surface font-bold';
+  return 'text-outline';
+}
+function fmtEV(v)       { return v != null ? Number(v).toFixed(1) : '—'; }
+function fmtNum(v, d=0) { return v != null ? (d ? Number(v).toFixed(d) : Math.round(v)) : '—'; }
+
+function renderTable(rows) {
+  const tbody = document.getElementById('hr-tbody');
+  const empty = document.getElementById('empty-state');
+  if (!rows.length) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+
+  // Group by date
+  const groups = [];
+  let curDate = null, curGroup = [];
+  for (const h of rows) {
+    const d = (h.game_date||'').substring(0,10);
+    if (d !== curDate) {
+      if (curGroup.length) groups.push({ date: curDate, rows: curGroup });
+      curDate = d; curGroup = [];
+    }
+    curGroup.push(h);
+  }
+  if (curGroup.length) groups.push({ date: curDate, rows: curGroup });
+
+  const html = groups.map(g => {
+    const isToday = g.date === TODAY_STR;
+    const label = isToday
+      ? 'TODAY · ' + new Date(g.date+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric'})
+      : (g.date ? new Date(g.date+'T12:00:00').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}) : '');
+
+    const divider = `
+      <tr>
+        <td colspan="12" class="p-0">
+          <div class="flex items-center gap-md px-md py-sm bg-surface-container border-b border-outline-variant">
+            <span class="font-headline font-bold text-label-md uppercase tracking-widest ${isToday ? 'text-secondary' : 'text-outline'}">${label}</span>
+            <div class="flex-1 h-px bg-outline-variant/40"></div>
+            <span class="font-label text-label-md font-bold text-outline bg-surface-container-high px-sm py-xs rounded">${g.rows.length} HR${g.rows.length!==1?'s':''}</span>
+          </div>
+        </td>
+      </tr>`;
+
+    const dataRows = g.rows.map(h => {
+      const hasData = h.exit_velocity != null;
+      const barrelHtml = h.is_barrel
+        ? `<span class="material-symbols-outlined icon-fill text-alert-crimson text-[20px]">local_fire_department</span>`
+        : `<span class="text-outline-variant opacity-30 text-[18px] select-none">·</span>`;
+      const pitchHtml = (h.pitch_type || h.pitch_speed)
+        ? `<span class="bg-surface-variant text-primary px-sm py-xs rounded-sm text-[10px] font-bold uppercase border border-outline-variant font-label whitespace-nowrap">${esc(h.pitch_type||'')}${h.pitch_speed?' '+Math.round(h.pitch_speed):''}mph</span>`
+        : '';
+      const savantHtml = h.savant_game_pk
+        ? `<a href="https://baseballsavant.mlb.com/gamefeed?gamePk=${h.savant_game_pk}" target="_blank" rel="noopener" class="material-symbols-outlined text-outline hover:text-secondary text-[18px] transition-colors" title="View on Baseball Savant">open_in_new</a>`
+        : '';
+
+      return `
+        <tr class="data-row transition-colors">
+          <td class="px-md py-sm font-bold text-body-sm text-on-surface font-headline whitespace-nowrap">${esc(h.away_team)||'?'} @ ${esc(h.home_team)||'?'}</td>
+          <td class="px-md py-sm text-outline text-body-sm font-body">${esc(h.venue)||'—'}</td>
+          <td class="px-md py-sm whitespace-nowrap">
+            <div class="font-bold text-body-sm text-on-surface font-headline">
+              ${esc(h.batter_name)||'—'}
+              ${h.batter_side ? `<span class="text-outline-variant font-normal text-[10px] ml-1 bg-surface-container-high px-1 rounded">${esc(h.batter_side)}</span>` : ''}
+            </div>
+            <div class="text-[11px] text-outline uppercase font-label">${esc(h.batter_team)||''}</div>
+          </td>
+          <td class="px-md py-sm whitespace-nowrap">
+            <div class="font-bold text-body-sm text-on-surface font-headline">
+              ${esc(h.pitcher_name)||'—'}
+              ${h.pitcher_hand ? `<span class="text-outline-variant font-normal text-[10px] ml-1 bg-surface-container-high px-1 rounded">${esc(h.pitcher_hand)}</span>` : ''}
+            </div>
+            <div class="text-[11px] text-outline uppercase font-label">${esc(h.pitcher_team)||''}</div>
+          </td>
+          <td class="px-md py-sm text-right"><span class="${evClass(h.exit_velocity)} text-body-md font-stat">${fmtEV(h.exit_velocity)}</span></td>
+          <td class="px-md py-sm text-center font-bold text-secondary text-body-sm font-stat">${fmtNum(h.launch_angle,1)}</td>
+          <td class="px-md py-sm text-center font-bold text-on-surface text-body-sm font-stat">${fmtNum(h.hit_distance)}</td>
+          <td class="px-md py-sm text-center text-outline text-body-sm font-stat">${fmtNum(h.bat_speed,1)}</td>
+          <td class="px-md py-sm text-center">${barrelHtml}</td>
+          <td class="px-md py-sm">${pitchHtml}</td>
+          <td class="px-md py-sm text-center text-body-sm text-on-surface font-stat">${h.half_inning==='top'?'▲':h.half_inning==='bottom'?'▼':''}${h.inning??'—'}</td>
+          <td class="px-md py-sm text-center">${savantHtml}</td>
+        </tr>`;
+    }).join('');
+
+    return divider + dataRows;
+  }).join('');
+
+  tbody.innerHTML = html;
+}
+
+// ── Column sort ───────────────────────────────────────────────────────────────
+document.querySelectorAll('th.sortable').forEach(th => {
+  th.addEventListener('click', () => {
+    const col = th.dataset.col;
+    const sf  = document.getElementById('sort-field');
+    const sd  = document.getElementById('sort-dir');
+    if (sf.value === col) sd.value = sd.value === 'desc' ? 'asc' : 'desc';
+    else { sf.value = col; sd.value = 'desc'; }
+    applyFilters();
+  });
+});
+
+// ── Date navigation ───────────────────────────────────────────────────────────
+function updateDateNav() {
+  const display = document.getElementById('date-display');
+  const nextBtn = document.getElementById('btn-next');
+  const picker  = document.getElementById('date-picker');
+  if (selectedDate) {
+    const isToday = selectedDate === TODAY_STR;
+    const d = new Date(selectedDate + 'T12:00:00');
+    display.textContent = isToday
+      ? 'TODAY · ' + d.toLocaleDateString('en-US', { month:'short', day:'numeric' })
+      : d.toLocaleDateString('en-US', { weekday:'short', month:'short', day:'numeric' });
+    nextBtn.disabled = isToday;
+    picker.value = selectedDate;
+    picker.max   = TODAY_STR;
+    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+  } else {
+    display.textContent = `LAST ${activeDays}D`;
+    nextBtn.disabled = true;
+    picker.value = '';
+  }
+}
+
+function goToDate(dateStr) {
+  if (dateStr > TODAY_STR) dateStr = TODAY_STR;
+  selectedDate = dateStr; activeDays = null;
+  updateDateNav(); loadData();
+}
+function goToDays(days) {
+  selectedDate = null; activeDays = days;
+  updateDateNav(); loadData();
+}
+
+document.getElementById('btn-prev').addEventListener('click', () => {
+  const base = selectedDate || TODAY_STR;
+  const d = new Date(base + 'T12:00:00');
+  d.setDate(d.getDate() - 1);
+  goToDate(d.toISOString().split('T')[0]);
+});
+document.getElementById('btn-next').addEventListener('click', () => {
+  if (!selectedDate || selectedDate >= TODAY_STR) return;
+  const d = new Date(selectedDate + 'T12:00:00');
+  d.setDate(d.getDate() + 1);
+  goToDate(d.toISOString().split('T')[0]);
+});
+document.getElementById('date-display').addEventListener('click', () => {
+  const picker = document.getElementById('date-picker');
+  try { picker.showPicker(); } catch { picker.click(); }
+});
+document.getElementById('date-picker').addEventListener('change', e => {
+  if (e.target.value) goToDate(e.target.value);
+});
+document.querySelectorAll('.range-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.range-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    goToDays(parseInt(btn.dataset.days));
+  });
+});
+document.getElementById('mobile-date-btn').addEventListener('click', () => {
+  const picker = document.getElementById('date-picker');
+  try { picker.showPicker(); } catch { picker.click(); }
+});
+
+// ── Live HR injection ─────────────────────────────────────────────────────────
+function injectLiveHRs() {
+  let changed = false;
+  for (const hr of liveHRs) {
+    const dupe = allData.some(h =>
+      h.batter_name === hr.batter_name &&
+      Number(h.inning) === Number(hr.inning) &&
+      h.half_inning === hr.half_inning
+    );
+    if (!dupe) { allData.unshift(hr); changed = true; }
+  }
+  if (changed) { renderStatStrip(); applyFilters(); }
+}
+
+// ── Live SSE ──────────────────────────────────────────────────────────────────
+function buildChip(hr, isNew = false) {
+  const chip = document.createElement('div');
+  chip.className = 'flex items-center gap-sm border-r border-outline-variant pr-lg flex-shrink-0' + (isNew ? ' new-chip' : '');
+  const teamAbbr = (hr.batter_team || '???').split(' ').map(w=>w[0]).join('').substring(0,3).toUpperCase();
+  chip.innerHTML = `
+    <div class="w-7 h-7 bg-surface-container rounded-full flex items-center justify-center border border-outline-variant text-[10px] font-bold text-on-surface flex-shrink-0">${esc(teamAbbr)}</div>
+    <div class="flex flex-col">
+      <span class="font-bold text-body-sm text-on-surface font-headline leading-tight">${esc(hr.batter_name)}</span>
+      <span class="text-[10px] text-outline uppercase font-label">
+        ${hr.pitch_type ? esc(hr.pitch_type) : ''}${hr.pitch_speed ? ' '+Math.round(hr.pitch_speed)+'mph' : ''}
+        ${hr.exit_velocity ? ' · <span class="text-live-red">'+Number(hr.exit_velocity).toFixed(1)+' EV</span>' : ''}
+        ${hr.hit_distance  ? ' · <span class="text-live-red">'+Math.round(hr.hit_distance)+'ft</span>'       : ''}
+      </span>
+    </div>`;
+  return chip;
+}
+
+function renderLiveTicker() {
+  const scroll = document.getElementById('live-ticker-scroll');
+  if (!liveHRs.length) {
+    scroll.innerHTML = '<span class="text-outline font-body text-body-sm">No HRs yet today</span>';
+    return;
+  }
+  scroll.innerHTML = '';
+  liveHRs.forEach(hr => scroll.appendChild(buildChip(hr)));
+}
+
+function updateLivePill(liveGames) {
+  const pill   = document.getElementById('live-pill');
+  const dot    = document.getElementById('live-dot');
+  const label  = document.getElementById('live-label');
+  const ticker = document.getElementById('live-ticker');
+  if (liveGames > 0) {
+    pill.className = 'hidden md:flex items-center gap-xs px-sm py-1 rounded-full font-label text-label-md border border-live-red/40 text-live-red bg-live-red/10';
+    dot.classList.remove('hidden');
+    label.textContent = `LIVE · ${liveGames} game${liveGames!==1?'s':''}`;
+    ticker.style.display = 'flex';
+  } else {
+    pill.className = 'hidden md:flex items-center gap-xs px-sm py-1 rounded-full font-label text-label-md border border-outline-variant text-outline bg-surface-container';
+    dot.classList.add('hidden');
+    label.textContent = 'NO GAMES';
+    ticker.style.display = 'none';
+  }
+}
+
+function showToast(hr) {
+  const t = document.createElement('div');
+  t.className = 'bg-surface-container-lowest border border-outline-variant border-l-4 rounded-xl p-md min-w-64 max-w-xs shadow-xl cursor-pointer pointer-events-auto toast-animate';
+  t.style.borderLeftColor = 'var(--c-live-red)';
+  t.onclick = () => t.remove();
+  const ev = hr.exit_velocity;
+  t.innerHTML = `
+    <div class="flex items-center gap-sm mb-1">
+      <span class="material-symbols-outlined text-live-red text-[16px]">sports_baseball</span>
+      <span class="font-bold text-body-sm text-on-surface font-headline flex-1">${esc(hr.batter_name)}</span>
+      ${ev!=null?`<span class="font-bold text-live-red font-stat">${Number(ev).toFixed(1)}</span>`:''}
+      <span class="text-outline text-lg leading-none">×</span>
+    </div>
+    <div class="text-[12px] text-outline font-body">off ${esc(hr.pitcher_name||'?')} · ${esc(hr.venue||'?')}${hr.hit_distance?` · ${Math.round(hr.hit_distance)}ft`:''}</div>`;
+  document.getElementById('toast-container').appendChild(t);
+  setTimeout(() => t.remove(), 8000);
+}
+
+function connectSSE() {
+  const es = new EventSource('/api/live');
+  es.onmessage = e => {
+    const msg = JSON.parse(e.data);
+    if (msg.type === 'init') {
+      liveHRs = msg.hrs || [];
+      updateLivePill(msg.live_games || 0);
+      renderLiveTicker();
+      if (selectedDate === TODAY_STR) injectLiveHRs();
+    } else if (msg.type === 'hr') {
+      liveHRs.unshift(msg.data);
+      const scroll = document.getElementById('live-ticker-scroll');
+      scroll.querySelectorAll('span.text-outline').forEach(el => el.remove());
+      scroll.insertBefore(buildChip(msg.data, true), scroll.firstChild);
+      showToast(msg.data);
+      if (selectedDate === TODAY_STR) {
+        const hr = msg.data;
+        const dupe = allData.some(h =>
+          h.batter_name === hr.batter_name &&
+          Number(h.inning) === Number(hr.inning) &&
+          h.half_inning === hr.half_inning
+        );
+        if (!dupe) { allData.unshift(hr); renderStatStrip(); applyFilters(); }
+      }
+    } else if (msg.type === 'ev_update') {
+      let tableChanged = false;
+      for (const u of (msg.updates || [])) {
+        const lhr = liveHRs.find(h => h.game_pk===u.game_pk && h.batter_name===u.batter_name && h.inning===u.inning);
+        if (lhr) Object.assign(lhr, u);
+        const ahr = allData.find(h => h.game_pk===u.game_pk && h.batter_name===u.batter_name && h.inning===u.inning);
+        if (ahr) { Object.assign(ahr, u); tableChanged = true; }
+      }
+      renderLiveTicker();
+      if (tableChanged) applyFilters();
+    } else if (msg.type === 'ping') {
+      updateLivePill(msg.live_games || 0);
+    }
+  };
+  es.onerror = () => {
+    document.getElementById('live-pill').className = 'hidden md:flex items-center gap-xs px-sm py-1 rounded-full font-label text-label-md border border-outline-variant text-outline bg-surface-container';
+    document.getElementById('live-dot').classList.add('hidden');
+    document.getElementById('live-label').textContent = 'DISCONNECTED';
+    es.close();
+    setTimeout(connectSSE, 10_000);
+  };
+}
+
+// ── Dark mode ─────────────────────────────────────────────────────────────────
+function toggleDarkMode() {
+  const html = document.documentElement;
+  const isDark = html.classList.contains('dark');
+  html.classList.toggle('dark', !isDark);
+  html.classList.toggle('light', isDark);
+  try { localStorage.setItem('hr-theme', isDark ? 'light' : 'dark'); } catch {}
+}
+document.getElementById('btn-dark-mode').addEventListener('click', toggleDarkMode);
+document.getElementById('btn-dark-mode-mobile').addEventListener('click', toggleDarkMode);
+
+// Restore saved theme
+try {
+  const saved = localStorage.getItem('hr-theme');
+  if (saved === 'dark') {
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
+  }
+} catch {}
+
+// ── Marquee drag-scroll ───────────────────────────────────────────────────────
+(function() {
+  const el = document.getElementById('live-ticker-scroll');
+  let isDown=false, startX, scrollLeft;
+  el.addEventListener('mousedown', e => { isDown=true; startX=e.pageX-el.offsetLeft; scrollLeft=el.scrollLeft; });
+  el.addEventListener('mouseleave', ()=>isDown=false);
+  el.addEventListener('mouseup', ()=>isDown=false);
+  el.addEventListener('mousemove', e => {
+    if (!isDown) return;
+    e.preventDefault();
+    el.scrollLeft = scrollLeft - (e.pageX - el.offsetLeft - startX) * 2;
+  });
+})();
+
+// ── Boot ──────────────────────────────────────────────────────────────────────
+updateDateNav();
+loadData();
+connectSSE();
+</script>
+</body>
+</html>
